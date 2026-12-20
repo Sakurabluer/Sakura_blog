@@ -1,0 +1,10 @@
+<section class="panel paper">
+  <h1><%= page.category ? '分类 · ' + page.category : page.tag ? '标签 · ' + page.tag : '归档' %></h1>
+  <% if (!page.posts.length) { %><p class="empty">还没有文章</p><% } %>
+  <% let year; page.posts.each(post => {
+    const current = date(post.date, 'YYYY');
+    if (current !== year) { year = current; %><h2 class="year"><%= year %></h2><% } %>
+    <a class="entry" href="<%= url_for(post.path) %>"><time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'MM-DD') %></time><%= post.title || '无题' %></a>
+  <% }) %>
+</section>
+<%- partial('_pagination') %>

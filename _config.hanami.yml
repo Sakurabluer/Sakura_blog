@@ -1,0 +1,8 @@
+# 图片可用完整网址，或放在 source/images/ 下并填 images/文件名
+banner: art/evening.webp
+avatar: art/avatar.png
+default_cover: art/train.webp
+
+# 留空时不显示
+bio: ''
+notice: ''

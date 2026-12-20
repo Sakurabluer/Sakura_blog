@@ -1,0 +1,4 @@
+<div class="meta">
+  <time datetime="<%= date_xml(post.date) %>"><%- icon('date') %><%= date(post.date) %></time>
+  <% if (post.categories.length) { %><span><%- icon('folder') %><%- list_categories(post.categories, {style: 'none', show_count: false, separator: ' / '}) %></span><% } %>
+</div>

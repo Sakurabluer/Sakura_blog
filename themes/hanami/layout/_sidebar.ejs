@@ -1,0 +1,26 @@
+<aside>
+  <section class="panel profile">
+    <a href="<%= url_for('about/') %>" class="author">
+      <% if (theme.avatar) { %><img src="<%= url_for(theme.avatar) %>" alt="" width="102" height="102"><% } %>
+      <strong><%= config.author %></strong>
+    </a>
+    <% if (theme.bio) { %><p><%= theme.bio %></p><% } %>
+    <div class="counts">
+      <a href="<%= url_for(config.archive_dir + '/') %>"><b><%= site.posts.length %></b>文章</a>
+      <a href="<%= url_for(config.category_dir + '/') %>"><b><%= site.categories.length %></b>分类</a>
+      <a href="<%= url_for(config.tag_dir + '/') %>"><b><%= site.tags.length %></b>标签</a>
+    </div>
+  </section>
+  <% if (theme.notice) { %>
+    <section class="panel widget"><h2><%- icon('bell') %>公告</h2><p><%= theme.notice %></p></section>
+  <% } %>
+  <% const contents = is_post() && toc(page.content); if (contents) { %>
+    <section class="panel widget"><h2><%- icon('book') %>文章目录</h2><%- contents %></section>
+  <% } %>
+  <% if (site.categories.length) { %>
+    <section class="panel widget"><h2><%- icon('folder') %>分类</h2><%- list_categories({show_count: true}) %></section>
+  <% } %>
+  <% if (site.tags.length) { %>
+    <section class="panel widget"><h2><%- icon('tag') %>标签</h2><%- list_tags() %></section>
+  <% } %>
+</aside>

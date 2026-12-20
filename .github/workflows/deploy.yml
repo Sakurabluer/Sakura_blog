@@ -1,0 +1,57 @@
+name: 发布 Hexo 博客
+
+on:
+  push:
+    branches: [hexo-source]
+
+concurrency:
+  group: publish-hexo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: yarn
+      - name: 构建并检查静态站点
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          yarn install --frozen-lockfile
+          yarn build
+          test -s public/index.html
+          test -s public/style.css
+          touch public/.nojekyll
+
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: site
+      - name: 更新 main，保留域名和仓库说明
+        working-directory: site
+        run: |
+          rsync -a --delete --exclude='/.git/' --exclude='/.github/' --exclude='/CNAME' --exclude='/README.md' ../public/ ./
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish Hexo ${GITHUB_SHA::8}"
+            git push origin HEAD:main
+          fi
+
+      # GITHUB_TOKEN 的推送不会自动触发分支模式的 Pages 构建。
+      - name: 请求 GitHub Pages 发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

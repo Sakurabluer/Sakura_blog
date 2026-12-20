@@ -1,0 +1,12 @@
+<article class="panel paper">
+  <h1><%= page.title || '无题' %></h1>
+  <%- partial('_meta', { post: page }) %>
+  <div class="prose"><%- page.content %></div>
+  <% if (page.tags.length) { %><%- list_tags(page.tags) %><% } %>
+  <% if (page.prev || page.next) { %>
+    <nav class="adjacent" aria-label="相邻文章">
+      <% if (page.prev) { %><a href="<%= url_for(page.prev.path) %>">← <%= page.prev.title || '无题' %></a><% } %>
+      <% if (page.next) { %><a href="<%= url_for(page.next.path) %>"><%= page.next.title || '无题' %> →</a><% } %>
+    </nav>
+  <% } %>
+</article>

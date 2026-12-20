@@ -1,0 +1,58 @@
+<%
+const heading = page.category || page.tag || page.title || (is_archive() ? '归档' : '');
+const menu = [
+  ['home', '首页', '', is_home()],
+  ['archive', '归档', config.archive_dir + '/', is_archive()],
+  ['folder', '分类', config.category_dir + '/', is_category() || page.layout === 'categories'],
+  ['tag', '标签', config.tag_dir + '/', is_tag() || page.layout === 'tags'],
+  ['user', '关于', 'about/', page.path === 'about/index.html']
+];
+%><!doctype html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= heading ? heading + ' · ' : '' %><%= config.title %></title>
+  <meta name="description" content="<%= page.description || config.description || config.title %>">
+  <link rel="icon" href="<%= url_for('art/flower.svg') %>">
+  <script>try { if (localStorage.getItem('hanami-dark') === 'yes') document.documentElement.dataset.dark = 'yes'; } catch {}</script>
+  <link rel="stylesheet" href="<%= url_for('style.css') %>">
+  <script defer src="<%= url_for('blog.js') %>"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="<%= url_for('/') %>"><img src="<%= url_for('art/flower.svg') %>" alt="" width="34" height="34"><%= config.title %></a>
+      <nav id="menu" aria-label="主导航">
+        <% menu.forEach(([symbol, text, path, active]) => { %>
+          <a href="<%= url_for('/' + path) %>" <%- active ? 'aria-current="page"' : '' %>><%- icon(symbol) %><%= text %></a>
+        <% }) %>
+      </nav>
+      <div class="tools">
+        <button id="search" aria-label="搜索文章"><%- icon('search') %></button>
+        <button id="mode" aria-label="切换深浅色"><%- icon('moon') %><%- icon('sun') %></button>
+        <button id="toggle" aria-label="导航菜单" aria-controls="menu" aria-expanded="false"><%- icon('menu') %></button>
+      </div>
+    </div>
+  </header>
+  <% if (is_home() && theme.banner) { %>
+    <section class="banner">
+      <img class="scene" src="<%= url_for(theme.banner) %>" fetchpriority="high" alt="">
+      <div class="banner-title">
+        <h1><%= config.title %></h1>
+        <div class="ornament" aria-hidden="true"><img src="<%= url_for('art/flower.svg') %>" width="22" height="22" alt=""></div>
+        <% if (config.subtitle) { %><p><%= config.subtitle %></p><% } %>
+      </div>
+    </section>
+  <% } %>
+  <div class="wrap columns">
+    <main><%- body %></main>
+    <%- partial('_sidebar') %>
+  </div>
+  <footer>© <%= date(Date.now(), 'YYYY') %> <%= config.author %> · Powered by <a href="https://hexo.io/">Hexo</a> &amp; Hanami</footer>
+  <dialog id="finder" data-index="<%= url_for('search.json') %>" aria-label="站内搜索">
+    <form method="dialog"><%- icon('search') %><input type="search" placeholder="搜索标题、分类或标签" aria-label="搜索标题、分类或标签" autofocus><button aria-label="关闭搜索"><%- icon('close') %></button></form>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

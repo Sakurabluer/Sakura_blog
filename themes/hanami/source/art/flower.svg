@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="rose" x2="0" y2="1"><stop stop-color="#ffafbf"/><stop offset="1" stop-color="#ed598e"/></linearGradient>
+    <path id="petal" d="M32 34Q13 19 26 2L32 7 38 2Q51 19 32 34" fill="url(#rose)"/>
+  </defs>
+  <use href="#petal"/><use href="#petal" transform="rotate(72 32 32)"/><use href="#petal" transform="rotate(144 32 32)"/><use href="#petal" transform="rotate(216 32 32)"/><use href="#petal" transform="rotate(288 32 32)"/>
+  <circle cx="32" cy="32" r="5" fill="#fff2bd"/>
+</svg>

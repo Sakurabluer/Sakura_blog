@@ -1,0 +1,19 @@
+<h2 class="section-title"><%- icon('book') %>最新文章</h2>
+<% if (!page.posts.length) { %><div class="panel empty">还没有文章</div><% } %>
+<% page.posts.each(post => {
+  const cover = post.cover === false ? null : post.cover || theme.default_cover;
+  const summary = strip_html(post.excerpt || post.description || post.content).trim();
+%>
+  <article class="panel preview">
+    <% if (cover) { %>
+      <a class="cover" tabindex="-1" aria-hidden="true" href="<%= url_for(post.path) %>"><img loading="lazy" src="<%= url_for(cover) %>" alt=""></a>
+    <% } %>
+    <div class="summary">
+      <h3><a href="<%= url_for(post.path) %>"><%= post.title || '无题' %></a></h3>
+      <%- partial('_meta', { post }) %>
+      <% if (summary) { %><p><%= truncate(summary, {length: 180}) %></p><% } %>
+      <a class="more" href="<%= url_for(post.path) %>">阅读全文 <%- icon('arrow') %></a>
+    </div>
+  </article>
+<% }) %>
+<%- partial('_pagination') %>
